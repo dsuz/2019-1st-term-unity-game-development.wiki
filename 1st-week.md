@@ -28,7 +28,7 @@
 1. [その他のウィンドウ](https://docs.unity3d.com/ja/current/Manual/OtherViews.html)
 
 # Standard Asset を組み合わせて動かしてみる
-1. /Assets/Standard Assets/2D/Prefabs 以下の次のプレハブをシーンに適当に配置する
+1. /Assets/Standard Assets/2D/Prefabs 以下の次のアセットをシーンに適当に配置する
     - CharacterRobotBoy（一つだけ配置する）
     - CratePink（複数配置してよい）
     - Platform??x01（複数配置してよい）
