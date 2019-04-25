@@ -10,6 +10,15 @@
 
 （※）この授業では Unity 2018.2 を標準とします
 
+# Standard Asset のパッケージをダウンロードする
+負荷分散のためにダウンロードする場所を複数用意したので、いずれかから .unitypackage ファイルをダウンロードしてください
+
+- [OneDrive](https://1drv.ms/u/s!ArNaQ-ltyU31vh5RGfc2ZwPqqzj1)
+- [DropBox](https://www.dropbox.com/s/vlipl9ybdvkq7jr/Standard%20Assets.unitypackage?dl=0)
+- [Google Drive](https://drive.google.com/open?id=1mgmC3-5ADr0R9SUS8pzHzOr2Q3iXspPp)
+- G-Server の Public
+- [公式のダウンロードページ](https://assetstore.unity.com/packages/essentials/asset-packs/standard-assets-32351)
+
 # まずは使ってみる
 1. Standard Asset をセットアップする（Unity 2018.2 以前のみ）
 1. 新しいプロジェクトを作る
