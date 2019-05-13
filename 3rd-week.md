@@ -15,6 +15,10 @@
 1. BlockDarkGrey に Box Collider 2D コンポーネントを追加する
 2. シーンを実行し、ボールが当たると跳ね返ることを確認する
 3. BlockDarkGrey に TargetBlockController コンポーネントを追加する
+1. ボールに BallTag というタグを設定する
+    1. メニューから Edit > Project Settings > Tags and Layers を選ぶ
+    1. Tags に新しいタグ "BallTag" を追加する（Case Sensitive であることに注意すること）
+    1. シーン上のボールオブジェクトを選び、Inspector から Tag に "BallTag" を設定する
 4. シーンを実行し、ボールが当たると跳ね返り、かつブロックが消えることを確認する
 5. ブロック画像は３色用意しているので、少なくとも各色の「崩せるブロック」を一つ以上ずつ作り、画面上に配置して遊んでみる
 6. Scene ウィンドウ上で v キーを押しながらオブジェクトを移動させると、他のオブジェクトにスナップさせることができる
