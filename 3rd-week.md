@@ -18,7 +18,9 @@
 1. ボールに BallTag というタグを設定する
     1. メニューから Edit > Project Settings > Tags and Layers を選ぶ
     1. Tags に新しいタグ "BallTag" を追加する（Case Sensitive であることに注意すること）
+        - ![image](https://user-images.githubusercontent.com/4126881/57698278-3babe500-7690-11e9-82bf-e2a03c5e4c38.png)
     1. シーン上のボールオブジェクトを選び、Inspector から Tag に "BallTag" を設定する
+        - ![image](https://user-images.githubusercontent.com/4126881/57698282-3d75a880-7690-11e9-9d09-0980438e3fe1.png)
 4. シーンを実行し、ボールが当たると跳ね返り、かつブロックが消えることを確認する
 5. ブロック画像は３色用意しているので、少なくとも各色の「崩せるブロック」を一つ以上ずつ作り、画面上に配置して遊んでみる
 6. Scene ウィンドウ上で v キーを押しながらオブジェクトを移動させると、他のオブジェクトにスナップさせることができる
@@ -56,7 +58,7 @@
 1. シーン内に新しく GameObject を作り、名前を TargetBlockGenerator に変更する
 2. オブジェクトに TargetBlockGenerator コンポーネントを追加する
 3. 以下のように TargetBlockGenerator コンポーネントを設定する
-    ![image](https://user-images.githubusercontent.com/4126881/57584167-51e06680-7513-11e9-904b-f1736b3476f7.png)
+    - ![image](https://user-images.githubusercontent.com/4126881/57584167-51e06680-7513-11e9-904b-f1736b3476f7.png)
 1. シーンを実行して、ブロックが整列して生成されることを確認する
 
 ## 説明
