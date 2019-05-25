@@ -69,6 +69,7 @@
    1. 名前を MessageText に変える
    2. MessageText を画面中央に配置し、色などを調整する
    3. Text コンポーネントの設定 Text を消す
+      - ![image](https://user-images.githubusercontent.com/4126881/58371030-80653500-7f48-11e9-9ba3-e0b7413ede0f.png)
    4. Ball オブジェクトの BallController - Message Text に MessageText をアサインする
       - ![image](https://user-images.githubusercontent.com/4126881/58099317-580ecb00-7c16-11e9-997f-83f567e13583.png)
 6. 実行してボールを Killzone に当てると、ボールの動きが止まると共に Game Over と表示されることを確認する
