@@ -1,3 +1,7 @@
+# プロジェクトが失われてしまった人は
+
+新しく空の Unity プロジェクト (2D) を作り、[4thWeekCompleted.unitypackage](https://github.com/dsuz/2019-1st-term-unity-game-development/raw/master/UnityPackages/4thWeekCompleted.unitypackage) をインポートすることで先週の授業終了時の状態になる。
+
 # 今回のテーマ
 
 - 音 (audio) を鳴らす
@@ -5,20 +9,78 @@
 - Asset Store の使い方
 - Animation の基礎
 
+# 今回使うアセットをダウンロードする
+
+1. [5thWeekAssets.unitypackage](https://github.com/dsuz/2019-1st-term-unity-game-development/raw/master/UnityPackages/5thWeekAssets.unitypackage) をダウンロードしてインポートする
+   - 今回インポートするアセットは以下の通り
+     - ![image](https://user-images.githubusercontent.com/4126881/58381864-e233a680-7ffd-11e9-9ec2-ad1f6cbf62ab.png)
+
 # BGM を鳴らす
 
+1. シーンに空のオブジェクトを追加し、名前を BGM に変える
+2. BGM オブジェクトに AudioSource コンポーネントを追加し、以下の設定をする
+   - AudioClip に Music Dreamy010 を追加する
+   - "Play On Awake" にチェックが入っていることを確認する
+   - Loop にチェックを入れる
+3. シーンを再生し、設定した BGM が鳴ることを確認する
+
+## 説明
+
+1. AudioSource コンポーネントの意味と設定項目を確認していく
+   - AudioClip - 鳴らす音声ファイル（アセット）
+   - Play On Awake - オブジェクトが生成されたら自動的に再生する
+   - Loop - チェックを入れるとループする
+2. AudioClip のアセットを Project ウィンドウで選択して、設定項目を確認し、プレビュー/再生を確認する
+3. カメラのオブジェクトに AudioLister が付いていることを確認する
+
 # 効果音を鳴らす 1
+
+1. Ball オブジェクトに AudioSource コンポーネントを追加する
+2. Ball オブジェクトの BallController コンポーネント - Sfx に coin_26 をアサインする
+3. シーンを実行し、Ball が何かにぶつかるたびに効果音が鳴ることを確認する
+
+## 説明
+
+1. 効果音を鳴らす処理は BallController に実装されている
+2. AudioSource.PlayOneShot(AudioClip clip) で、指定した clip を鳴らすことができる
+   - AudioSource.Play() では、AudioSource.clip で代入（アサイン）した AudioClip を鳴らすことができる
+
+## 課題
+
+現状では、Killzone に接触してミスとなった時も効果音が鳴ってしまう。この問題を解決し、Killzone に接触した場合には効果音がならないように修正せよ。
+
+以下のポイントを考えた後に、実際に修正の作業を行うとよい。
+
+1. Killzone に接触した時に効果音が鳴るのはなぜか
+2. Killzone に接触した時には効果音を鳴らさないようにするにはどうすればよいか
 
 # 効果音を鳴らす 2
 
 # Asset Store でアセットを探す
 
+1. Asset Store でアセットを探す時、Unity Editor 上で探す場合は Asset Store のウィンドウを Maximize するとよい
+   - もしくはブラウザで [assetstore.unity3d.com](https://www.assetstore.unity3d.com/) を開くとよい
+2. カテゴリや価格でアセットをフィルタリングすることができることを知っておく
+
+
+
+# スプライトを差し替える
+
+1. Project ウィンドウから /Assets/Sprites/Block/BricksWide アセットを選択し、Inspector から Sprite Editor を起動する
+   - ![image](https://user-images.githubusercontent.com/4126881/58382747-f9c45c80-8008-11e9-9e8b-9b69aead454b.png)
+2. 各設定の意味を確認していく
+   - スプライトシートというものがあることを知っておくこと
+
+## 課題
+
+- /Assets/Sprites/Blocks/BricksWide 内のスプライト BricksWide_0~5 を使って TargetBlock のプレハブを 6 つ作り、TargetBlockGenerator にそれら 6 つのプレハブを設定してステージを自動生成せよ
+  - ![image](https://user-images.githubusercontent.com/4126881/58382948-bd463000-800b-11e9-99d3-0d8590ce4ce1.png)
+- このようなステージを作成せよ
+  - ![image](https://user-images.githubusercontent.com/4126881/58382963-ea92de00-800b-11e9-885b-33df03540a78.png)
+
 # キャラクターをアニメーションさせる
 
 # まとめ
-
-
-
 
 
 
