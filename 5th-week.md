@@ -88,4 +88,14 @@
 
 # キャラクターをアニメーションさせる
 
+1. /Assets/Sprites/Bird/player_fly_f01~03 をまとめて選択し、Scene または Hierarchy ウィンドウにドラッグ＆ドロップする
+   - ![image](https://user-images.githubusercontent.com/4126881/58388807-25bdfd00-805e-11e9-9b20-18b6ac7c9b93.png)
+2. "Create New Animation" ウィンドウが New Animation を保存しようとするので、BirdFlapAnimation と名前を付けてアニメーションアセットを保存する（名前は後からでも変えられる）
+3. このアイコン ![image](https://user-images.githubusercontent.com/4126881/58388889-869a0500-805f-11e9-9392-3e043f5f5890.png) のアセットが勝手にできているので、名前を BirdAnimationController と名前を変える
+   - ![image](https://user-images.githubusercontent.com/4126881/58388913-dd9fda00-805f-11e9-8d39-ebcffe5307ca.png)
+4. シーンを実行して、鳥が羽ばたいていることを確認する
+
 # まとめ
+
+
+
