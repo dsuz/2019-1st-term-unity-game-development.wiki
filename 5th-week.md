@@ -33,7 +33,7 @@
 2. AudioClip のアセットを Project ウィンドウで選択して、設定項目を確認し、プレビュー/再生を確認する
 3. カメラのオブジェクトに AudioLister が付いていることを確認する
 
-# 効果音を鳴らす 1
+# 効果音を鳴らす
 
 1. Ball オブジェクトに AudioSource コンポーネントを追加する
 2. Ball オブジェクトの BallController コンポーネント - Sfx に /Assets/Sounds/coin_26 をアサインする
@@ -45,7 +45,7 @@
 2. AudioSource.PlayOneShot(AudioClip clip) で、指定した clip を鳴らすことができる
    - AudioSource.Play() では、AudioSource.clip で代入（アサイン）した AudioClip を鳴らすことができる
 
-## 課題
+## 課題 1.
 
 現状では、Killzone に接触してミスとなった時も効果音が鳴ってしまう。この問題を解決し、Killzone に接触した場合には効果音がならないように修正せよ。
 
@@ -54,32 +54,38 @@
 1. Killzone に接触した時に効果音が鳴るのはなぜか
 2. Killzone に接触した時には効果音を鳴らさないようにするにはどうすればよいか
 
-# 効果音を鳴らす 2
-
-## 課題
+## 課題 2.
 
 以下の効果音を鳴らすように修正を加えよ。
 
 1. ゲームオーバー時に /Assets/Sounds/game_over_04 の効果音を鳴らす
 2. ゲームクリアー時（ブロックを全て破壊した時）に /Assets/Sounds/DM-CGS-12 の効果音を鳴らす
 
+## 参考
+
+- [オーディオソース（マニュアル）](https://docs.unity3d.com/ja/current/Manual/class-AudioSource.html)
+- [AudioSource（スクリプト リファレンス）](https://docs.unity3d.com/ja/current/ScriptReference/AudioSource.html)
+
 
 # Asset Store でアセットを探す
 
 1. Asset Store でアセットを探す時、Unity Editor 上で探す場合は Asset Store のウィンドウを Maximize するとよい
    - もしくはブラウザで [assetstore.unity3d.com](https://www.assetstore.unity3d.com/) を開くとよい
-2. カテゴリや価格でアセットをフィルタリングすることができることを知っておく
-
-
+2. カテゴリや価格等でアセットをフィルタリングすることができる
 
 # スプライトを差し替える
 
 1. Project ウィンドウから /Assets/Sprites/Block/BricksWide アセットを選択し、Inspector から Sprite Editor を起動する
    - ![image](https://user-images.githubusercontent.com/4126881/58382747-f9c45c80-8008-11e9-9e8b-9b69aead454b.png)
 2. 各設定の意味を確認していく
-   - スプライトシートというものがあることを知っておくこと
+   - スプライトシートとは何か
 
-## 課題
+## 参考
+
+- [スプライトエディター(マニュアル)](https://docs.unity3d.com/ja/current/Manual/SpriteEditor.html)
+- [スプライトエディター（日本語字幕付き動画）](https://unity3d.com/jp/learn/tutorials/topics/2d-game-creation/sprite-editor)
+
+## 課題 3.
 
 - /Assets/Sprites/Blocks/BricksWide 内のスプライト BricksWide_0~5 を使って TargetBlock のプレハブを 6 つ作り、TargetBlockGenerator にそれら 6 つのプレハブを設定してステージを自動生成せよ
   - ![image](https://user-images.githubusercontent.com/4126881/58382948-bd463000-800b-11e9-99d3-0d8590ce4ce1.png)
@@ -116,13 +122,37 @@
 
 2. シーンを実行し、鳥の羽ばたく速さが遅くなっていることを確認する
 
-## 説明
+### 説明
 
-# Ball の機能を Bird に移動（移植）する
+1. Animator Controller の State について
 
+## 課題 4. Ball の機能を Bird に移動（移植）する
 
+下の動画のように、今まで Ball が持っていた機能を Bird に移植せよ。
+
+![image](https://user-images.githubusercontent.com/4126881/58431791-6400fe00-80ea-11e9-9c83-091349a95f7b.gif)
+
+### ヒント
+
+以下のように作業するとよいでしょう。
+
+1. Ball オブジェクトを無効（非アクティブ）にする
+2. Bird オブジェクトに BallController を追加する
+3. Bird オブジェクトに Collider(2D) を追加する
+4. Bird に対して各種コンポーネントの設定を Ball と比較しながら、Ball の設定を移していく
+   - BallController に対する UI コンポーネント・Audio Clip の設定を適切に行うこと
+   - タグも忘れずに設定すること
+   - Rigidbody2d の Gravity Scale/Physics Material の設定も忘れずに変更すること
+5. StartButton の Button コンポーネント - On Click() に設定されている処理も忘れずに変更すること
+
+## 参考
+
+- [Animation ウインドウの利用法](https://docs.unity3d.com/ja/current/Manual/animeditor-UsingAnimationEditor.html)
+- [アニメーターコントローラー アセット](https://docs.unity3d.com/ja/current/Manual/Animator.html)
 
 # まとめ
 
-
-
+1. 音を出すためには AudioSource コンポーネントを使う
+2. スプライトはスプライトシートで提供されることがある
+3. Animation/Animator Controller を使ってアニメーションを制御する
+4. スプライトを入れ替えることで見た目を変える
