@@ -10,7 +10,7 @@
   - 厳密には、MonoBehaviour を継承し、ファイル名とクラス名を一致させたクラスが Unity のコンポーネントになる
   - コンポーネントであるということは、GameObject に追加（アタッチ）して使うということ
   - もちろん Unity のコンポーネントではない C# のクラスも作ったり使うことができる
-- C# のスクリプトからは、オブジェクト (GameObject) に対してコンポーネントを操作できる
+- C# のスクリプトからは、オブジェクト (GameObject) に追加されたコンポーネントを操作できる
 - private メンバ変数に [SerializeField] 属性を設定することで、Inspector から値を設定できる
 
 ## C# と共通の事柄
@@ -54,9 +54,9 @@
 
 ### よくある使い方
 
-1. GameObject.Find("ObjectName") で、シーン内から ObjectName という名前の GameObject を探して取ってくる
+1. GameObject.Find("オブジェクト名") で、シーン内から ObjectName という名前の GameObject を探して取ってくる
 
-2. GetComponent\<ComponentName>() で、その GameObject に追加されているコンポーネントを取得できる
+2. GetComponent\<コンポーネント名>() で、その GameObject に追加されているコンポーネントを取得できる
 
 3. 以上を組み合わせて、
 
@@ -72,12 +72,12 @@
 
 以下のような書き方がある。
 
-- GetComponent\<CompnentName>() - そのスクリプトが追加されている GameObject に追加されているコンポーネントを取得できる
+- GetComponent\<コンポーネント名>() - そのスクリプトが追加されている GameObject に追加されているコンポーネントを取得できる
 - transform - そのスクリプトが追加されている GameObject の Transform コンポーネントを読み書きできる
 - tag - そのスクリプトが追加されている GameObject の tag を取得できる
 - name - そのスクリプトが追加されている GameObject の名前を取得できる
 - Input.GetAxis()/GetAxisRaw() - パラメーターに "Horizontal" を渡すと水平方向、"Vertical" を渡すと垂直方向の入力を受け取ることができる
-- OnCollisionEnter2D()/OnTriggerEnter2D() - その GameObject にコライダーモードの Collider がついていたら接触時に前者が呼び出される。同様にトリガーモードの Collider がついていたら後者が呼び出される。
+- OnCollisionEnter2D()/OnTriggerEnter2D() - その GameObject にコライダーモードの Collider がついていたら接触時に前者が呼び出される。同様にトリガーモードの Collider がついていたら後者が呼び出される。ただし、衝突判定が行われるためには、衝突する（コライダーが追加されている）２つのオブジェクトのどちらかに Rigidbody が追加されている必要がある。
 
 # 学び方
 
@@ -85,13 +85,8 @@
 - コンピュータは自分の理解できる命令しか受け付けない
   - やりたい事をどうやってコンピュータに伝えるかを工夫することで、プログラミングに慣れていくこと
 - ヘルプを活用すること
-
 - Google を使うこと
-
 - 最初は「互いに影響を与えることは当たり判定時 (OnCollisionEnter2D の中) 程度に抑えて、それぞれが独立して動く」ようなものをたくさん作った方がよい
-- まずは「いま知っていることでできること」をやる。それではできない場合は、調べたり学ぶことで知らないことを知り、できるようにする。これを繰り返して「知っていること」が増えれば、よりいろいろな事ができるようになっていく。これを繰り返す。
-- とにかく時間をかけること。そのためにはできないことを無理してやろうとせず、できることを数多くやって、まずは手数を増やすこと。
-- 一人でやろうとしない。教室などで友達と何人かで集まって作業すること。
 
 
 
@@ -99,22 +94,50 @@
 
 1. [6thWeekAssets.unitypackage](https://github.com/dsuz/2019-1st-term-unity-game-development/raw/master/UnityPackages/6thWeekAssets.unitypackage) をダウンロードしてインポートする
    - 今回インポートするアセットは以下の通り
-     - ![image]()
+     - ![image](https://user-images.githubusercontent.com/4126881/58880712-84950d80-8713-11e9-82cf-6573393c3e87.png)
 
 # ボールが垂直に往復して進行不可能になることを防ぐ
 
-## 角に斜めのコライダーを置く
-
 ## パドルの端にボールが当たったら、外側に力を加える
+
+1. Paddle オブジェクトの Tag を Player に変更する
+2. この変更により、「パドルの端にボールが当たった時、外側に跳ね返る」ように力が加わるようになる
+3. この機能は、[BallController の 97~102 行](https://github.com/dsuz/2019-1st-term-unity-game-development/blob/37cc4564705311d233e52aaea79d70d53635a2b6/Assets/Scripts/BallController.cs#L97-L103)に追加されている
+
+### 説明
+
+- この機能は、HitFactor を計算することにより、ボールがパドルのどこに当たったのかを判定し、それに応じて力を加えている
+- HitFactor は、パドルの右端が 1、中央が 0、左端が -1 となるように計算している
+- HitFactor に右方向の単位ベクトルを掛けることにより、「外側に力を加える」ためのベクトルを計算している
 
 # ボールが水平に往復して進行不可能になることを防ぐ
 
-水平に近い角度で衝突したら、一定方向に力を加えて水平移動を回避するように処理を加える。
+1. 水平に近い角度で衝突したら、一定方向に力を加えて水平移動を回避するように処理を加えている
+2. この機能は、[BallController の 114~119 行](https://github.com/dsuz/2019-1st-term-unity-game-development/blob/37cc4564705311d233e52aaea79d70d53635a2b6/Assets/Scripts/BallController.cs#L114-L119)に追加されている
 
 # ゲームのループを作る
 
 リスタート機能を作ることで、シーンの実行を止めなくとも繰り返しプレイできるようにする。
 
+1. 画面内に UI - Button の GameObject を作り、以下のように設定する
+   1. 名前を RestartButton に変える
+   2. 以下のように、On Click() 時に実行される関数に、ボールのオブジェクトの BallController.ResetGame 関数を設定する
+      - ![image](https://user-images.githubusercontent.com/4126881/58883285-0b98b480-8719-11e9-98ab-3b0bcb486c9d.png)
+   3. ボタン上の文字（キャプションテキスト）を Restart に変える
+   4. オブジェクトを非アクティブにする
+2. 新しく作った Button のオブジェクトを、ボールのオブジェクトの BallController コンポーネント - Restart Button にアサインする
+
+## 説明
+
+1. 得点、得点表示、ボールの位置を初期状態に戻し、TargetBlock を全て消して再生成することでゲームを初期状態に戻している。
+2. これらの処理は [BallController.ResetGame()](https://github.com/dsuz/2019-1st-term-unity-game-development/blob/37cc4564705311d233e52aaea79d70d53635a2b6/Assets/Scripts/BallController.cs#L249-L270) として追加し、GameOver(), GameClear() 内で呼び出している。
+
+# ボールの速度を一定範囲内に調整する
+
+1. ボールの最大速度と最低速度を設定し、ボールの速度がそれを越えないように調整する処理を加えている
+2. この機能は、[BallController の 232~244 行](https://github.com/dsuz/2019-1st-term-unity-game-development/blob/37cc4564705311d233e52aaea79d70d53635a2b6/Assets/Scripts/BallController.cs#L232-L244)に AdjustSpeed() という関数を追加し、それを呼び出すことで実現している
+
 # まとめ
 
 1. Unity の C# では、一般の C# と同じように使うところも多いが、Unity 独自の書き方（Unity がゲーム開発のために C# に追加した機能）もある
+
